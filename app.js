@@ -198,13 +198,13 @@ function exportCsv() {
   const cols = COLUMNS.map(c => c.key).concat(["jobdesc"]);
   const csv = Papa.unparse({
     fields: cols,
-    data: filteredRows.map(r => cols.map(k => r[k] ?? "")),
+    data: allRows.map(r => cols.map(k => r[k] ?? "")),
   });
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `formasi-cpns-2026-filtered-${filteredRows.length}.csv`;
+  a.download = `formasi-cpns-2026-all-${allRows.length}.csv`;
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -230,7 +230,7 @@ function toNum(v) {
   return isNaN(n) ? null : n;
 }
 
-Papa.parse("formasi-slim.csv", {
+Papa.parse(new URL("formasi-slim.csv", document.baseURI).href, {
   download: true,
   header: true,
   worker: true,

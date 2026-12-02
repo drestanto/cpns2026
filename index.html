@@ -9,13 +9,17 @@
 <body>
 
 <header>
-  <h1>Formasi CPNS/PPPK 2026</h1>
-  <p>Situs tidak resmi. Data diambil dari API publik sscasn.bkn.go.id &mdash; cek <a href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" style="color:#93c5fd">situs resmi BKN</a> untuk info definitif sebelum mendaftar.</p>
-  <div id="status">Memuat data...</div>
+  <div class="header-top">
+    <div>
+      <h1>Formasi CPNS/PPPK 2026</h1>
+      <p>Situs tidak resmi. Data diambil dari API publik sscasn.bkn.go.id &mdash; cek <a href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" style="color:#93c5fd">situs resmi BKN</a> untuk info definitif sebelum mendaftar.</p>
+      <div id="status">Memuat data...</div>
+    </div>
+    <button id="exportBtn">⬇ Export semua data (CSV)</button>
+  </div>
 </header>
 
 <div id="toolbar">
-  <button id="exportBtn">⬇ Export hasil filter ke CSV</button>
   <button id="resetBtn">Reset filter & sort</button>
   <span id="countInfo"></span>
 </div>
