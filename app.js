@@ -1,15 +1,15 @@
 const COLUMNS = [
   { key: "penghasilan_min", label: "Gaji Min", numeric: true, money: true, highlight: "col-gaji" },
   { key: "penghasilan_max", label: "Gaji Max", numeric: true, money: true, highlight: "col-gaji" },
-  { key: "lokasi_formasi", label: "Lokasi", highlight: "col-lokasi" },
+  { key: "lokasi_formasi", label: "Lokasi", highlight: "col-lokasi", combobox: true },
   { key: "usia_min", label: "Usia Min", numeric: true, highlight: "col-usia" },
   { key: "usia_max", label: "Usia Max", numeric: true, highlight: "col-usia" },
   { key: "jumlah", label: "Kebutuhan", numeric: true, highlight: "col-kebutuhan" },
   { key: "instansi", label: "Instansi" },
   { key: "nama_jabatan", label: "Jabatan" },
-  { key: "nama_event", label: "Event" },
-  { key: "jenis_pengadaan", label: "Pengadaan" },
-  { key: "jenis_formasi", label: "Jenis Formasi" },
+  { key: "nama_event", label: "Seleksi" },
+  { key: "jenis_pengadaan", label: "CPNS / PPPK" },
+  { key: "jenis_formasi", label: "Kategori Formasi", combobox: true },
   { key: "nama_pendidikan", label: "Pendidikan" },
 ];
 
@@ -110,8 +110,9 @@ function renderDesktop() {
   html += "</tr><tr class=\"filter-row\">";
   for (const col of COLUMNS) {
     const v = filters[col.key] || "";
-    const hint = col.numeric ? "coba >=5000000" : "ketik yuk...";
-    html += `<th class="${col.highlight || ""}"><input data-key="${col.key}" placeholder="${hint}" value="${escapeHtml(v)}"></th>`;
+    const hint = col.numeric ? "coba >=5000000" : (col.combobox ? "pilih/ketik..." : "ketik yuk...");
+    const listAttr = col.combobox ? `list="dl-${col.key}"` : "";
+    html += `<th class="${col.highlight || ""}"><input data-key="${col.key}" ${listAttr} placeholder="${hint}" value="${escapeHtml(v)}" autocomplete="off"></th>`;
   }
   html += "</tr></thead><tbody>";
 
@@ -232,6 +233,16 @@ function toNum(v) {
   return isNaN(n) ? null : n;
 }
 
+function buildDatalists() {
+  for (const col of COLUMNS.filter(c => c.combobox)) {
+    const uniq = Array.from(new Set(allRows.map(r => r[col.key]).filter(Boolean))).sort();
+    const dl = document.createElement("datalist");
+    dl.id = `dl-${col.key}`;
+    dl.innerHTML = uniq.map(v => `<option value="${escapeHtml(v)}">`).join("");
+    document.body.appendChild(dl);
+  }
+}
+
 Papa.parse(new URL("formasi-slim.csv", document.baseURI).href, {
   download: true,
   header: true,
@@ -257,6 +268,7 @@ Papa.parse(new URL("formasi-slim.csv", document.baseURI).href, {
     });
     document.getElementById("status").textContent =
       `${allRows.length.toLocaleString("id-ID")} formasi dimuat · default sort: Gaji Max tertinggi`;
+    buildDatalists();
     wireToolbar();
     applyFilters();
   },
