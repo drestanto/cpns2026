@@ -1,16 +1,16 @@
 const COLUMNS = [
   { key: "penghasilan_min", label: "Gaji Min", numeric: true, money: true, highlight: true },
   { key: "penghasilan_max", label: "Gaji Max", numeric: true, money: true, highlight: true },
+  { key: "lokasi_formasi", label: "Lokasi", highlight: true },
   { key: "usia_min", label: "Usia Min", numeric: true, highlight: true },
   { key: "usia_max", label: "Usia Max", numeric: true, highlight: true },
+  { key: "jumlah", label: "Kebutuhan", numeric: true, highlight: true },
   { key: "instansi", label: "Instansi" },
   { key: "nama_jabatan", label: "Jabatan" },
   { key: "nama_event", label: "Event" },
   { key: "jenis_pengadaan", label: "Pengadaan" },
   { key: "jenis_formasi", label: "Jenis Formasi" },
-  { key: "lokasi_formasi", label: "Lokasi" },
   { key: "nama_pendidikan", label: "Pendidikan" },
-  { key: "jumlah", label: "Kebutuhan", numeric: true },
 ];
 
 let allRows = [];
