@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formasi CPNS/PPPK 2026 - Unofficial Viewer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Formasi CPNS/PPPK 2026</h1>
+  <p>Situs tidak resmi. Data diambil dari API publik sscasn.bkn.go.id &mdash; cek <a href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" style="color:#93c5fd">situs resmi BKN</a> untuk info definitif sebelum mendaftar.</p>
+  <div id="status">Memuat data...</div>
+</header>
+
+<div id="toolbar">
+  <button id="exportBtn">⬇ Export hasil filter ke CSV</button>
+  <button id="resetBtn">Reset filter & sort</button>
+  <span id="countInfo"></span>
+</div>
+
+<div id="tableWrap"></div>
+<div id="pager">
+  <button id="prevBtn">&laquo; Prev</button>
+  <span id="pageInfo"></span>
+  <button id="nextBtn">Next &raquo;</button>
+  <select id="pageSize">
+    <option value="25">25/halaman</option>
+    <option value="50" selected>50/halaman</option>
+    <option value="100">100/halaman</option>
+    <option value="250">250/halaman</option>
+  </select>
+</div>
+
+<div id="cardList"></div>
+
+<footer>
+  Data publik formasi CPNS/PPPK 2026, bukan data pribadi pelamar. Dibikin iseng buat mempermudah filter/sort yang kurang fleksibel di situs resminya.<br>
+  Yang bikin platformnya AI nih. Iseng aja. wkwkwkwk 🤖
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
