@@ -50,4 +50,4 @@ Script crawler Python (loop semua event → gabung ke CSV) ada di repo utama pro
 
 ## Disclaimer
 
-Bukan situs resmi, tidak berafiliasi dengan BKN. Data bisa saja telat update dibanding situs resmi. Dibikin iseng aja. wkwkwkwk 🤖
+Bukan situs resmi, tidak berafiliasi dengan BKN. Data bisa saja telat update dibanding situs resmi. Dibikin iseng aja. wkwkwkwk

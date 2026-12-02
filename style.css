@@ -32,12 +32,30 @@ tbody tr:hover td { background: #e0f2fe !important; cursor: pointer; }
 tr.detail-row td { white-space: pre-wrap; background: #fefce8 !important; font-size: 12.5px; color: #374151; max-width: none; cursor: default; }
 .num { text-align: right; }
 
-/* kolom unggulan: gaji & usia */
-td.highlight-col { background: #ecfdf5; font-weight: 700; color: #047857; }
-tbody tr:hover td.highlight-col { background: #bbf7d0 !important; }
-th.highlight-col { background: #d1fae5; color: #065f46; }
-th.highlight-col:hover { background: #a7f3d0; }
-.filter-row th.highlight-col { background: #ecfdf5; }
+/* kolom unggulan, tiap grup warna beda */
+td.col-gaji { background: #ecfdf5; font-weight: 700; color: #047857; }
+th.col-gaji { background: #d1fae5; color: #065f46; }
+th.col-gaji:hover { background: #a7f3d0; }
+.filter-row th.col-gaji { background: #ecfdf5; }
+tbody tr:hover td.col-gaji { background: #bbf7d0 !important; }
+
+td.col-lokasi { background: #eff6ff; font-weight: 700; color: #1d4ed8; }
+th.col-lokasi { background: #dbeafe; color: #1e3a8a; }
+th.col-lokasi:hover { background: #bfdbfe; }
+.filter-row th.col-lokasi { background: #eff6ff; }
+tbody tr:hover td.col-lokasi { background: #bfdbfe !important; }
+
+td.col-usia { background: #fef3c7; font-weight: 700; color: #92400e; }
+th.col-usia { background: #fde68a; color: #78350f; }
+th.col-usia:hover { background: #fcd34d; }
+.filter-row th.col-usia { background: #fef3c7; }
+tbody tr:hover td.col-usia { background: #fcd34d !important; }
+
+td.col-kebutuhan { background: #fce7f3; font-weight: 700; color: #be185d; }
+th.col-kebutuhan { background: #fbcfe8; color: #9d174d; }
+th.col-kebutuhan:hover { background: #f9a8d4; }
+.filter-row th.col-kebutuhan { background: #fce7f3; }
+tbody tr:hover td.col-kebutuhan { background: #f9a8d4 !important; }
 
 #pager { display: flex; gap: 8px; align-items: center; padding: 10px 16px; background: white; border-top: 1px solid #e5e7eb; flex-wrap: wrap; }
 #pager button { padding: 5px 10px; border: 1px solid #d1d5db; background: white; border-radius: 6px; cursor: pointer; font-size: 13px; }

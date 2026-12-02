@@ -1,10 +1,10 @@
 const COLUMNS = [
-  { key: "penghasilan_min", label: "Gaji Min", numeric: true, money: true, highlight: true },
-  { key: "penghasilan_max", label: "Gaji Max", numeric: true, money: true, highlight: true },
-  { key: "lokasi_formasi", label: "Lokasi", highlight: true },
-  { key: "usia_min", label: "Usia Min", numeric: true, highlight: true },
-  { key: "usia_max", label: "Usia Max", numeric: true, highlight: true },
-  { key: "jumlah", label: "Kebutuhan", numeric: true, highlight: true },
+  { key: "penghasilan_min", label: "Gaji Min", numeric: true, money: true, highlight: "col-gaji" },
+  { key: "penghasilan_max", label: "Gaji Max", numeric: true, money: true, highlight: "col-gaji" },
+  { key: "lokasi_formasi", label: "Lokasi", highlight: "col-lokasi" },
+  { key: "usia_min", label: "Usia Min", numeric: true, highlight: "col-usia" },
+  { key: "usia_max", label: "Usia Max", numeric: true, highlight: "col-usia" },
+  { key: "jumlah", label: "Kebutuhan", numeric: true, highlight: "col-kebutuhan" },
   { key: "instansi", label: "Instansi" },
   { key: "nama_jabatan", label: "Jabatan" },
   { key: "nama_event", label: "Event" },
@@ -104,14 +104,14 @@ function renderDesktop() {
   let html = "<table><thead><tr>";
   for (const col of COLUMNS) {
     let cls = sortKey === col.key ? (sortDir === 1 ? "sorted-asc" : "sorted-desc") : "";
-    if (col.highlight) cls += " highlight-col";
+    if (col.highlight) cls += " " + col.highlight;
     html += `<th data-key="${col.key}" class="${cls}" title="Klik buat sort">${col.label}</th>`;
   }
   html += "</tr><tr class=\"filter-row\">";
   for (const col of COLUMNS) {
     const v = filters[col.key] || "";
     const hint = col.numeric ? "coba >=5000000" : "ketik yuk...";
-    html += `<th class="${col.highlight ? "highlight-col" : ""}"><input data-key="${col.key}" placeholder="${hint}" value="${escapeHtml(v)}"></th>`;
+    html += `<th class="${col.highlight || ""}"><input data-key="${col.key}" placeholder="${hint}" value="${escapeHtml(v)}"></th>`;
   }
   html += "</tr></thead><tbody>";
 
@@ -120,7 +120,7 @@ function renderDesktop() {
     for (const col of COLUMNS) {
       let v = r[col.key];
       v = col.money ? fmtMoney(v) : (v === "" || v === null || v === undefined ? "-" : v);
-      const cls = [col.numeric ? "num" : "", col.highlight ? "highlight-col" : ""].filter(Boolean).join(" ");
+      const cls = [col.numeric ? "num" : "", col.highlight || ""].filter(Boolean).join(" ");
       html += `<td class="${cls}" title="${escapeHtml(v)}">${escapeHtml(v)}</td>`;
     }
     html += "</tr>";
